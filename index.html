@@ -198,22 +198,25 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-family: var(--font-script);
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       color: var(--brand-black);
-      line-height: 1;
+      line-height: 1.1;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
 
     .brand-logo img {
-      height: 34px;
+      height: 36px;
       width: auto;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
-    .brand-logo__fallback {
+    .brand-logo__name {
       display: inline-block;
+      white-space: nowrap;
     }
 
     .main-nav {
@@ -354,7 +357,7 @@
     }
 
     /* ==========================================================================
-       4. HERO BANNER (HOME VIEW)
+       4. HERO BANNER (HOME VIEW — MODERN PINK WITH SUBTLE BLUE ACCENTS)
        ========================================================================== */
     .hero-section {
       padding: 16px 0 42px;
@@ -363,7 +366,9 @@
     .hero-card {
       position: relative;
       border-radius: var(--radius-lg);
-      background: linear-gradient(125deg, #ff8b26 0%, #ffb347 48%, #ffd13b 100%);
+      background:
+        radial-gradient(circle at 86% 18%, rgba(125, 211, 252, 0.42) 0%, rgba(125, 211, 252, 0) 44%),
+        linear-gradient(128deg, #ec4899 0%, #f472b6 54%, #fbcfe8 100%);
       padding: 48px 52px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -378,7 +383,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.55;
+      opacity: 0.65;
     }
 
     .hero-content {
@@ -406,10 +411,20 @@
       flex-wrap: wrap;
     }
 
+    .hero-card .btn-pill {
+      background-color: var(--bg-white);
+      color: var(--brand-black);
+    }
+
+    .hero-card .btn-pill:hover {
+      background-color: #bae6fd;
+      color: var(--brand-black);
+    }
+
     .hero-description {
-      max-width: 250px;
+      max-width: 255px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.45;
       color: var(--brand-black);
     }
@@ -429,7 +444,7 @@
       border: 2.5px solid var(--border-dark);
       box-shadow: 6px 6px 0px var(--brand-black);
       overflow: hidden;
-      background-color: #ffe299;
+      background-color: #fce7f3;
       position: relative;
     }
 
@@ -562,9 +577,9 @@
 
     .trust-strip__inner {
       display: grid;
-      grid-template-columns: 1fr 1.5fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
-      gap: 24px;
+      gap: 32px;
     }
 
     .trust-strip__label {
@@ -576,77 +591,15 @@
     }
 
     .trust-strip__desc {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
-      max-width: 340px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .trust-strip__reviews {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-
-    .avatar-stack {
-      display: flex;
-      align-items: center;
-    }
-
-    .avatar-dot {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--bg-white);
-      margin-left: -10px;
-      overflow: hidden;
-      background-color: var(--brand-peach);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.75rem;
-    }
-
-    .avatar-dot:first-child {
-      margin-left: 0;
-    }
-
-    .avatar-dot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .review-pill-info {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .review-count-badge {
-      display: inline-block;
-      padding: 2px 10px;
-      border: 1.5px solid var(--brand-coral);
-      border-radius: var(--radius-pill);
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      color: var(--brand-black);
-      line-height: 1.2;
-    }
-
-    .review-subtext {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 2px;
+      max-width: 680px;
+      text-align: left;
     }
 
     /* ==========================================================================
-       7. SECTION: MOROCCAN HONEY NUT FEATURE COLLAGE
+       7. SECTION: BIRTHDAY TREAT FEATURE COLLAGE
        ========================================================================== */
     .spotlight-section {
       padding: 24px 0 56px;
@@ -834,7 +787,7 @@
       object-fit: cover;
     }
 
-    /* Floating Lime "MARCO NO.1 SELLING ICE CREAM" Circular Seal */
+    /* Floating Lime "NO.1" Circular Seal */
     .no1-seal {
       position: absolute;
       top: -18px;
@@ -1429,13 +1382,14 @@
 
     .cart-drawer {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--bg-white);
       border-left: 2.5px solid var(--border-dark);
       height: 100%;
       display: flex;
       flex-direction: column;
       padding: 24px;
+      overflow-y: auto;
     }
 
     .cart-drawer__header {
@@ -1453,6 +1407,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-height: 120px;
     }
 
     .cart-item {
@@ -1515,10 +1470,58 @@
       text-align: center;
     }
 
+    .checkout-details-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1.8px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      background: var(--bg-offwhite);
+    }
+
+    .checkout-details-panel.is-open {
+      display: block;
+    }
+
+    .checkout-details-panel .form-group {
+      margin-bottom: 10px;
+    }
+
+    .checkout-details-panel .form-label {
+      font-size: 0.7rem;
+      margin-bottom: 4px;
+    }
+
+    .checkout-details-panel .form-control {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      background: var(--bg-white);
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: var(--brand-black);
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1ebe5d;
+      color: var(--brand-black);
+    }
+
     /* ==========================================================================
        14. RESPONSIVE MEDIA QUERIES
        ========================================================================== */
     @media (max-width: 1024px) {
+      .brand-logo {
+        font-size: 1.35rem;
+      }
+
+      .main-nav {
+        gap: 18px;
+      }
+
       .flavors-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -1579,10 +1582,12 @@
       .trust-strip__inner {
         grid-template-columns: 1fr;
         text-align: center;
+        gap: 12px;
       }
 
-      .trust-strip__reviews {
-        justify-content: center;
+      .trust-strip__desc {
+        text-align: center;
+        margin: 0 auto;
       }
 
       .sweet-banner__pints {
@@ -1597,6 +1602,15 @@
     }
 
     @media (max-width: 540px) {
+      .brand-logo {
+        font-size: 1.15rem;
+        gap: 7px;
+      }
+
+      .brand-logo img {
+        height: 28px;
+      }
+
       .flavors-grid,
       .shop-grid,
       .info-cards-grid {
@@ -1649,8 +1663,8 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="#home" class="brand-logo" data-route="home" aria-label="Creamy Creations Home">
-        <img src="logo.png" alt="Creamy Creations" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-        <span class="brand-logo__fallback" style="display:none;">Creamy Creations</span>
+        <img src="logo.png" alt="Creamy Creations Logo" onerror="this.style.display='none';" />
+        <span class="brand-logo__name">Creamy Creations</span>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
@@ -1689,7 +1703,7 @@
 
         <button class="icon-btn" id="openCartBtn" aria-label="Open shopping bag">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="cart-badge" id="cartCountBadge">2</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
         </button>
 
         <a href="#shop" class="btn-pill" data-route="shop">ORDER NOW &rsaquo;</a>
@@ -1702,7 +1716,7 @@
   </header>
 
   <!-- ========================================================================
-       VIEW 1: HOME PAGE (EXACT VISUAL REPLICA OF REFERENCE SCREENSHOTS)
+       VIEW 1: HOME PAGE
        ======================================================================== -->
   <main id="view-home" class="page-view is-active">
 
@@ -1710,15 +1724,15 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-card">
-          <!-- Subtle Confetti Lines Matching Screenshot -->
+          <!-- Subtle Confetti Lines Matching Screenshot (Pink & Subtle Blue Accents) -->
           <svg class="hero-confetti" viewBox="0 0 800 400" fill="none">
             <rect x="410" y="145" width="12" height="5" rx="2" transform="rotate(28 410 145)" fill="#181412"/>
-            <rect x="445" y="175" width="11" height="5" rx="2" transform="rotate(-18 445 175)" fill="#e86f52"/>
-            <rect x="395" y="215" width="13" height="5" rx="2" transform="rotate(42 395 215)" fill="#8838ff"/>
+            <rect x="445" y="175" width="11" height="5" rx="2" transform="rotate(-18 445 175)" fill="#38bdf8"/>
+            <rect x="395" y="215" width="13" height="5" rx="2" transform="rotate(42 395 215)" fill="#ffffff"/>
             <rect x="460" y="235" width="10" height="5" rx="2" transform="rotate(-35 460 235)" fill="#181412"/>
-            <rect x="425" y="275" width="12" height="5" rx="2" transform="rotate(14 425 275)" fill="#ffffff"/>
+            <rect x="425" y="275" width="12" height="5" rx="2" transform="rotate(14 425 275)" fill="#7dd3fc"/>
             <circle cx="475" cy="155" r="3.5" fill="#181412"/>
-            <circle cx="415" cy="250" r="3.5" fill="#e86f52"/>
+            <circle cx="415" cy="250" r="3.5" fill="#38bdf8"/>
           </svg>
 
           <div class="hero-content">
@@ -1757,7 +1771,7 @@
             </span>
             POPULAR SCOOP FLAVORS -
           </h2>
-          <a href="#flavors" class="btn-pill" data-route="flavors">VIEW FLOVORS &rsaquo;</a>
+          <a href="#flavors" class="btn-pill" data-route="flavors">VIEW FLAVORS &rsaquo;</a>
         </div>
 
         <div class="flavors-grid" id="popularFlavorsGrid">
@@ -1766,7 +1780,7 @@
       </div>
     </section>
 
-    <!-- TYPES OF RAW FLAVOR / TRUST BAR -->
+    <!-- ORDER RULES & PREP TIME STRIP -->
     <section class="trust-strip">
       <div class="container trust-strip__inner">
         <div class="trust-strip__label">
@@ -1776,22 +1790,10 @@
         <p class="trust-strip__desc">
           Orders take about 8–10 minutes to prepare; no urgent orders are accepted. Please read the menu with understanding, communicate respectfully, and avoid calls or texts after 19:00 PM.
         </p>
-
-        <div class="trust-strip__reviews">
-          <div class="avatar-stack" aria-hidden="true">
-            <div class="avatar-dot"><img src="images02.jpg" alt="" /></div>
-            <div class="avatar-dot"><img src="images03.jpg" alt="" /></div>
-            <div class="avatar-dot"><img src="images04.jpg" alt="" /></div>
-          </div>
-          <div class="review-pill-info">
-            <span class="review-count-badge">1,137+</span>
-            <span class="review-subtext">Instagram Followers</span>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- MOROCCAN HONEY NUT FEATURE SECTION -->
+    <!-- BIRTHDAY TREAT FEATURE SECTION -->
     <section class="spotlight-section">
       <div class="container">
         <div class="spotlight-header">
@@ -1857,7 +1859,7 @@
         </div>
 
         <div class="exoteric-grid" id="exotericGrid">
-          <!-- Populated with 4 scalloped/starburst cards + rotating MARCO NO.1 SELLING ICE CREAM badge -->
+          <!-- Populated with 4 scalloped/starburst cards + rotating NO.1 badge -->
         </div>
       </div>
     </section>
@@ -1893,7 +1895,7 @@
           </p>
 
           <div class="memories-actions">
-            <a href="#flavors" class="btn-pill" data-route="flavors">VIEW FLOVORS &rsaquo;</a>
+            <a href="#flavors" class="btn-pill" data-route="flavors">VIEW FLAVORS &rsaquo;</a>
             <a href="#stores" class="find-shops-link" data-route="stores">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e86f52" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               FIND SHOPS
@@ -2175,8 +2177,8 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#home" class="brand-logo" data-route="home">
-            <img src="logo.png" alt="Creamy Creations" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-            <span class="brand-logo__fallback" style="display:none;">Creamy Creations</span>
+            <img src="logo.png" alt="Creamy Creations Logo" onerror="this.style.display='none';" />
+            <span class="brand-logo__name">Creamy Creations</span>
           </a>
           <p class="footer-copyright">&copy; Creamy Creations</p>
         </div>
@@ -2240,7 +2242,7 @@
           <h3 id="modalFlavorTitle" style="font-family:var(--font-display); font-size:1.7rem; text-transform:uppercase; line-height:1.05; margin-bottom:8px;"></h3>
           <p id="modalFlavorPrice" style="font-family:var(--font-display); font-size:1.25rem; color:var(--brand-coral); margin-bottom:10px;"></p>
           <p id="modalFlavorDesc" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;"></p>
-          <button type="button" class="btn-pill btn-pill--yellow" id="modalAddToCartBtn">ADD PINT TO BAG +</button>
+          <button type="button" class="btn-pill btn-pill--yellow" id="modalAddToCartBtn">ADD ITEM TO BAG +</button>
         </div>
       </div>
     </div>
@@ -2259,7 +2261,7 @@
   </div>
 
   <!-- ========================================================================
-       SLIDE-OVER SHOPPING BAG DRAWER
+       SLIDE-OVER SHOPPING BAG DRAWER & WHATSAPP ORDER CHECKOUT
        ======================================================================== -->
   <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
     <aside class="cart-drawer" aria-label="Shopping Bag">
@@ -2278,14 +2280,47 @@
           <span>Subtotal</span>
           <span id="cartSubtotal">R0.00</span>
         </div>
+
         <button type="button" class="btn-pill btn-pill--dark" style="width:100%;" id="checkoutBtn">PROCEED TO CHECKOUT &rsaquo;</button>
+
+        <!-- Customer Order Details Form for WhatsApp Checkout -->
+        <form id="whatsappOrderForm" class="checkout-details-panel" novalidate>
+          <div style="font-family:var(--font-display); font-size:1.05rem; text-transform:uppercase; margin-bottom:10px;">
+            Customer Order Details
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderCustomerName">Full Name *</label>
+            <input type="text" id="orderCustomerName" class="form-control" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderCustomerPhone">Phone Number *</label>
+            <input type="tel" id="orderCustomerPhone" class="form-control" placeholder="e.g. 072 123 4567" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderCustomerAddress">Delivery Address (if applicable)</label>
+            <input type="text" id="orderCustomerAddress" class="form-control" placeholder="Street address or Collection at Mhluzi" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderCustomerNotes">Additional Order Notes (flavours, birthday ID, etc.)</label>
+            <textarea id="orderCustomerNotes" rows="2" class="form-control" placeholder="e.g. Oreo Mini Cone, Choc-Chip Tower..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-pill btn-whatsapp" id="submitWhatsappOrderBtn">
+            PLACE ORDER VIA WHATSAPP &rsaquo;
+          </button>
+        </form>
+
         <div id="checkoutNotice" class="form-feedback" style="margin-top:10px;"></div>
       </div>
     </aside>
   </div>
 
   <!-- ========================================================================
-       VANILLA JAVASCRIPT: DATA, ROUTING, INTERACTIONS & CART
+       VANILLA JAVASCRIPT: DATA, ROUTING, INTERACTIONS, CART & WHATSAPP ORDER
        ======================================================================== -->
   <script>
     (function () {
@@ -2369,7 +2404,7 @@
         }
       ];
 
-      /* Exoteric Scallop/Starburst Card Shapes & Colors matching screenshot */
+      /* Exoteric Scallop/Starburst Card Shapes & Colors */
       const EXOTERIC_CARDS = [
         {
           flavorId: 'unicones',
@@ -2396,11 +2431,10 @@
 
       let exotericOffset = 0;
 
-      /* Cart State (Preloaded with 2 items so header cart feels alive and testable) */
-      let cart = [
-        { id: 'mini-cones', qty: 1 },
-        { id: 'ice-cream-towers', qty: 1 }
-      ];
+      /* Cart State: Always starts empty for every new visitor/session */
+      let cart = [];
+
+      const WHATSAPP_NUMBER = '27699054624';
 
       /* ----------------------------------------------------------------------
          2. RENDER HOME SECTIONS
@@ -2455,7 +2489,7 @@
         grid.innerHTML = ordered.map(card => {
           const flavor = FLAVORS.find(f => f.id === card.flavorId) || FLAVORS[0];
           const sealHtml = card.hasNo1Seal ? `
-            <svg class="no1-seal" viewBox="0 0 120 120" aria-label="Marco No. 1 Selling Ice Cream">
+            <svg class="no1-seal" viewBox="0 0 120 120" aria-label="No. 1 Selling Ice Cream">
               <circle cx="60" cy="60" r="56" fill="#a4f55e" stroke="#181412" stroke-width="2.5"/>
               <defs>
                 <path id="sealTextPath" d="M 60, 60 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"/>
@@ -2497,7 +2531,7 @@
       /* ----------------------------------------------------------------------
          3. RENDER SUB-PAGE CATALOGS (SHOP & FLAVORS)
          ---------------------------------------------------------------------- */
-      function renderCatalogGrid(containerId, filterKey, filterType) {
+      function renderCatalogGrid(containerId, filterKey) {
         const container = document.getElementById(containerId);
         if (!container) return;
 
@@ -2567,13 +2601,15 @@
       window.addEventListener('hashchange', syncRouteFromHash);
 
       /* ----------------------------------------------------------------------
-         5. CART FUNCTIONALITY
+         5. CART & WHATSAPP CHECKOUT FUNCTIONALITY
          ---------------------------------------------------------------------- */
       function updateCartUI() {
         const badge = document.getElementById('cartCountBadge');
         const container = document.getElementById('cartItemsContainer');
         const subtotalEl = document.getElementById('cartSubtotal');
         const shippingEl = document.getElementById('freeShippingStatus');
+        const orderForm = document.getElementById('whatsappOrderForm');
+        const checkoutBtn = document.getElementById('checkoutBtn');
 
         const totalItems = cart.reduce((sum, entry) => sum + entry.qty, 0);
         badge.textContent = totalItems;
@@ -2582,6 +2618,8 @@
           container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:32px 0;">Your scoop bag is empty. Add an item to begin!</p>`;
           subtotalEl.textContent = 'R0.00';
           shippingEl.textContent = 'Prep time: ~8–10 mins • No urgent orders • No calls/texts after 19:00 PM';
+          if (orderForm) orderForm.classList.remove('is-open');
+          if (checkoutBtn) checkoutBtn.style.display = 'inline-flex';
           return;
         }
 
@@ -2595,7 +2633,9 @@
               <img src="${product.image}" alt="${product.name}" />
               <div class="cart-item__info">
                 <div class="cart-item__title">${product.name}</div>
-                <div style="font-size:0.8rem; font-weight:700; color:var(--brand-coral);">R${(product.price * entry.qty).toFixed(2)}</div>
+                <div style="font-size:0.8rem; font-weight:700; color:var(--brand-coral);">
+                  R${product.price.toFixed(2)} each &bull; Line: R${(product.price * entry.qty).toFixed(2)}
+                </div>
                 <div class="cart-qty-controls">
                   <button type="button" class="qty-btn" data-cart-dec="${product.id}" aria-label="Decrease quantity">-</button>
                   <span style="font-size:0.82rem; font-weight:800;">${entry.qty}</span>
@@ -2628,6 +2668,38 @@
 
       function closeCartDrawer() {
         document.getElementById('cartDrawerBackdrop').classList.remove('is-open');
+      }
+
+      function buildWhatsAppOrderMessage(customerName, customerPhone, deliveryAddress, orderNotes) {
+        let totalAmount = 0;
+        const itemLines = cart.map((entry, index) => {
+          const product = FLAVORS.find(f => f.id === entry.id);
+          if (!product) return '';
+          const lineTotal = product.price * entry.qty;
+          totalAmount += lineTotal;
+          return `${index + 1}. ${product.name} — Qty: ${entry.qty} x R${product.price.toFixed(2)} = R${lineTotal.toFixed(2)}`;
+        }).filter(Boolean);
+
+        const lines = [
+          '*NEW ORDER — CREAMY CREATIONS*',
+          '',
+          '*Customer Details:*',
+          `• Full Name: ${customerName}`,
+          `• Phone Number: ${customerPhone}`,
+          `• Delivery Address / Collection: ${deliveryAddress || 'Collection at Mhluzi, Middelburg'}`,
+          '',
+          '*Items Ordered:*',
+          ...itemLines,
+          '',
+          `*Total Order Amount: R${totalAmount.toFixed(2)}*`
+        ];
+
+        if (orderNotes) {
+          lines.push('', `*Additional Order Notes:*`, orderNotes);
+        }
+
+        lines.push('', '_Note: ~8–10 min prep time. No urgent orders. No calls/texts after 19:00 PM._');
+        return lines.join('\n');
       }
 
       /* ----------------------------------------------------------------------
@@ -2691,7 +2763,7 @@
           navigateTo(route);
 
           if (filterPreset && route === 'flavors') {
-            renderCatalogGrid('flavorsCatalogGrid', filterPreset, 'flavor');
+            renderCatalogGrid('flavorsCatalogGrid', filterPreset);
             document.querySelectorAll('#flavorFilterPills .filter-pill').forEach(btn => {
               btn.classList.toggle('is-active', btn.getAttribute('data-flavor-filter') === filterPreset);
             });
@@ -2788,7 +2860,7 @@
         if (!pill) return;
         document.querySelectorAll('#shopFilterPills .filter-pill').forEach(b => b.classList.remove('is-active'));
         pill.classList.add('is-active');
-        renderCatalogGrid('shopProductsGrid', pill.getAttribute('data-category'), 'shop');
+        renderCatalogGrid('shopProductsGrid', pill.getAttribute('data-category'));
       });
 
       document.getElementById('flavorFilterPills').addEventListener('click', function (e) {
@@ -2796,7 +2868,7 @@
         if (!pill) return;
         document.querySelectorAll('#flavorFilterPills .filter-pill').forEach(b => b.classList.remove('is-active'));
         pill.classList.add('is-active');
-        renderCatalogGrid('flavorsCatalogGrid', pill.getAttribute('data-flavor-filter'), 'flavor');
+        renderCatalogGrid('flavorsCatalogGrid', pill.getAttribute('data-flavor-filter'));
       });
 
       // Modals & Drawers Controls
@@ -2832,15 +2904,65 @@
         if (e.target === this) closeCartDrawer();
       });
 
+      // Step 1 of Checkout: Reveal Customer Order Details Form
       document.getElementById('checkoutBtn').addEventListener('click', function () {
         const notice = document.getElementById('checkoutNotice');
+        const orderForm = document.getElementById('whatsappOrderForm');
+
         if (cart.length === 0) {
           notice.className = 'form-feedback is-error';
           notice.textContent = 'Please add at least one item before checking out.';
           return;
         }
+
+        notice.className = 'form-feedback';
+        notice.textContent = '';
+        orderForm.classList.add('is-open');
+        this.style.display = 'none';
+        document.getElementById('orderCustomerName').focus();
+      });
+
+      // Step 2 of Checkout: Validate Customer Info & Open WhatsApp Click-to-Chat
+      document.getElementById('whatsappOrderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const notice = document.getElementById('checkoutNotice');
+        const customerName = document.getElementById('orderCustomerName').value.trim();
+        const customerPhone = document.getElementById('orderCustomerPhone').value.trim();
+        const deliveryAddress = document.getElementById('orderCustomerAddress').value.trim();
+        const orderNotes = document.getElementById('orderCustomerNotes').value.trim();
+
+        if (cart.length === 0) {
+          notice.className = 'form-feedback is-error';
+          notice.textContent = 'Your scoop bag is empty. Please add items to place an order.';
+          return;
+        }
+
+        if (!customerName || !customerPhone) {
+          notice.className = 'form-feedback is-error';
+          notice.textContent = 'Please enter your Full Name and Phone Number before placing your WhatsApp order.';
+          return;
+        }
+
+        const cleanDigits = customerPhone.replace(/\D/g, '');
+        if (cleanDigits.length < 9) {
+          notice.className = 'form-feedback is-error';
+          notice.textContent = 'Please enter a valid phone number.';
+          return;
+        }
+
+        const formattedMessage = buildWhatsAppOrderMessage(
+          customerName,
+          customerPhone,
+          deliveryAddress,
+          orderNotes
+        );
+
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+
         notice.className = 'form-feedback is-success';
-        notice.textContent = 'Order Enquiry Note: Orders take ~8–10 minutes to prepare, no urgent orders are accepted, and no calls/texts are answered after 19:00 PM.';
+        notice.textContent = 'Opening WhatsApp with your order summary. Please tap Send in WhatsApp to complete your order.';
+
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       });
 
       // Contact Form Validation
@@ -2882,8 +3004,8 @@
       renderPopularFlavors();
       renderExotericCards();
       renderSweetBannerPints();
-      renderCatalogGrid('shopProductsGrid', 'all', 'shop');
-      renderCatalogGrid('flavorsCatalogGrid', 'all', 'flavor');
+      renderCatalogGrid('shopProductsGrid', 'all');
+      renderCatalogGrid('flavorsCatalogGrid', 'all');
       updateCartUI();
       syncRouteFromHash();
     })();
